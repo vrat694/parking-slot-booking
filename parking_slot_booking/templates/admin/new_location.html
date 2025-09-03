@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body">
+            <h2 class="text-primary mb-4">➕ Add New Location</h2>
+            
+            <form method="post" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Location Name</label>
+                    <input id="name" name="name" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <input id="address" name="address" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="total_slots" class="form-label">Total Slots</label>
+                    <input id="total_slots" name="total_slots" type="number" class="form-control" min="1" value="5" required>
+                </div>
+
+                <button class="btn btn-success w-100">Create Location</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

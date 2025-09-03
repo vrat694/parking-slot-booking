@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container text-center mt-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-body p-5">
+            <h1 class="display-4 fw-bold text-primary mb-4">🚗 Welcome to Smart Parking</h1>
+            <p class="lead text-muted mb-4">
+                Find, book, and manage your parking slots in Ahmedabad with ease.
+            </p>
+            
+            {% if not user %}
+                <a href="{{ url_for('register') }}" class="btn btn-lg btn-success me-3">
+                    Sign Up
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-lg btn-outline-primary">
+                    Login
+                </a>
+            {% else %}
+                <a href="{{ url_for('browse_locations') }}" class="btn btn-lg btn-primary">
+                    Browse Locations
+                </a>
+                <a href="{{ url_for('my_bookings') }}" class="btn btn-lg btn-outline-dark ms-3">
+                    My Bookings
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

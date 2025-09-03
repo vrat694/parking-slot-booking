@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-body p-4">
+            <h2 class="card-title mb-4 text-primary">
+                Book Slot <span class="badge bg-success">{{ slot.slot_number }}</span>
+            </h2>
+            <p class="text-muted mb-4">Location: <strong>{{ slot.location_name }}</strong></p>
+
+            <form method="post" class="needs-validation" novalidate>
+                <div class="row g-3">
+                    <!-- Date -->
+                    <div class="col-md-4">
+                        <label for="date" class="form-label">📅 Date</label>
+                        <input type="date" id="date" name="date" value="{{ default_date }}" class="form-control" required>
+                    </div>
+
+                    <!-- Start Time -->
+                    <div class="col-md-4">
+                        <label for="start_time" class="form-label">⏰ Start Time</label>
+                        <input type="time" id="start_time" name="start_time" class="form-control" required>
+                    </div>
+
+                    <!-- End Time -->
+                    <div class="col-md-4">
+                        <label for="end_time" class="form-label">⏳ End Time</label>
+                        <input type="time" id="end_time" name="end_time" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        ✅ Confirm Booking
+                    </button>
+                    <a href="{{ url_for('view_location', loc_id=slot.location_id) }}" class="btn btn-outline-secondary btn-lg ms-2">
+                        🔙 Back
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

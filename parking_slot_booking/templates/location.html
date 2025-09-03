@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-body p-4">
+            <!-- Location Info -->
+            <h2 class="card-title text-primary fw-bold mb-2">{{ loc.name }}</h2>
+            <p class="text-muted mb-4">{{ loc.address }}</p>
+
+            <!-- Slots -->
+            <h4 class="mb-3">Available Slots</h4>
+            {% if slots %}
+                <div class="row g-3">
+                    {% for s in slots %}
+                        <div class="col-md-3 col-sm-4 col-6">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Slot {{ s.slot_number }}</h5>
+                                    <a href="{{ url_for('book_slot', slot_id=s.id) }}" class="btn btn-sm btn-success mt-2">
+                                        🚗 Book
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-warning">⚠️ No slots available at this location.</div>
+            {% endif %}
+
+            <!-- Back Button -->
+            <div class="mt-4">
+                <a href="{{ url_for('browse_locations') }}" class="btn btn-outline-secondary">
+                    🔙 Back to Locations
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

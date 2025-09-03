@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-primary mb-4">⚡ Slots for {{ loc.name }}</h2>
+
+    {% if slots %}
+        <div class="row g-3">
+            {% for s in slots %}
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 rounded-3 h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Slot {{ s.slot_number }}</h5>
+                        <p class="card-text">
+                            Status:
+                            {% if s.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactive</span>
+                            {% endif %}
+                        </p>
+                        <form method="post" action="{{ url_for('admin_toggle_slot', slot_id=s.id) }}">
+                            <button class="btn btn-outline-primary w-100">Toggle Status</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info mt-4">
+            No slots found for this location.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
